@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco La Dolorosa</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div id="inicio_sesion">
+        <h2>Iniciar Sesión</h2>
+        <input type="text" id="rut" placeholder="Ingresa tu RUT">
+        <input type="password" id="contraseña" placeholder="Ingresa tu contraseña">
+        <button id="btnInicio">Iniciar Sesión</button>
+        <p id="resultado"></p>
+    </div>
+    <div id="bienvenida">
+        <div class="cuenta-header">
+            <div class="avatar">👤</div>
+            <h2>Mi Cuenta</h2>
+        </div>
+        <p class="dato-usuario" id="info_nombre"></p>
+        <p class="dato-usuario" id="info_rut"></p>
+        <p class="dato-usuario" id="info_cuenta"></p>
+        <p class="dato-saldo" id="info_saldo"></p>
+        <div class="acciones">
+            <button id="btnIrTransferencia">💸Transferir Fondos</button>
+            <button id="btnIrPago">🧾 Pagar Servicios</button>
+        </div>
+    </div>
+    <div id="registro">
+        <h2>Registrar Usuario</h2>
+        <input type="text" id="rut_registro" placeholder="Ingresa tu RUT">
+        <input type="text" id="nombre_registro" placeholder="Ingresa tu nombre">
+        <input type="number" id="numero_cuenta" placeholder="Ingresa tu número de cuenta">
+        <input type="password" id="contraseña_registro" placeholder="Ingresa tu contraseña">
+        <button id="btnRegistro">Registrar</button>
+    </div>
+    <div id="transferencias">
+        <h2>Transferir Fondos</h2>
+        <input type="number" id="cuenta_destino" placeholder="Ingresa el número de cuenta destino">
+        <input type="number" id="monto" placeholder="Ingresa el monto a transferir">
+        <button id="btnTransferir">Transferir</button>
+        <button id="btnVolverTransferencia" class="btn-secundario">← Volver</button>
+    </div>
+    <div id="pago">
+        <h2>Pagar Facturas</h2>
+        <input type="text" id="concepto" placeholder="Ingresa el servicio a pagar">
+        <input type="number" id="monto_factura" placeholder="Ingresa el monto a pagar">
+        <button id="btnPagar">Pagar</button>
+        <button id="btnVolverPago" class="btn-secundario">← Volver</button>
+    </div>
+    <div id="panelUsuario">
+        <span class="banco-nombre">🏦 BancoLaDolorosa</span>
+        <p id="bienvenido"></p>
+        <p id="saldo"></p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f0fe;
+    min-height: 100vh;
+    padding: 2rem;
+    
+}
+.cuenta-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 2px solid #e8f0fe;
+    padding-bottom: 0.8rem;
+}
+
+.avatar {
+    font-size: 2rem;
+    background-color: #e8f0fe;
+    padding: 0.4rem 0.7rem;
+    border-radius: 50%;
+}
+.dato-usuario {
+    color: #555;
+    font-size: 0.95rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dato-saldo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1a3c6e;
+    margin: 1rem 0;
+    text-align: center;
+}
+.acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.acciones button {
+    background-color: #1a3c6e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.acciones button:hover {
+    background-color: #2a5298;
+}
+.btn-secundario {
+    background-color: transparent;
+    color: #1a3c6e;
+    border: 2px solid #1a3c6e;
+    margin-top: 0.4rem;
+}
+
+.btn-secundario:hover {
+    background-color: #e8f0fe;
+}
+.banco-nombre {
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+}
+#bienvenida{
+    display: none; 
+}
+#bienvenida {
+    display: none;
+    max-width: 400px;
+    margin: 0 auto 1rem auto;
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+#panelUsuario{
+    display: none;
+
+}
+#transferencias {
+    display: none;
+}
+
+#pago {
+    display: none;
+}
+#inicio_sesion, #registro, #transferencias, #pago {
+    background-color: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 0 auto 1rem auto;
+    max-width: 400px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+}
+#panelUsuario {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #1a3c6e;
+    color: white;
+    padding: 0.8rem 2rem;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+h2 {
+    color: #1a3c6e;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+button {
+    width: 100%;
+    padding: 0.7rem;
+    background-color: #1a3c6e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2a5298;
+}
+
+#panelUsuario {
+    background-color: #1a3c6e;
+    color: white;
+    display: none;
+}
+
+#transferencias h2, #pago h2 {
+    color: #1a3c6e;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #e8f0fe;
+}
+#saldo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+#resultado {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #555;
+}
