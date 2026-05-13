@@ -88,11 +88,17 @@ function transferirFondos(cuentaDestino, monto) {
             alert('Saldo insuficiente para realizar la transferencia');
             return;
         }
+        if (usuarioDestino.rut === sesionActiva.rut) {
+            alert('No puedes transferir fondos a tu propia cuenta');
+            return;
+        }
         sesionActiva.saldo -= monto;
         usuarioDestino.saldo += monto;
         alert('Transferencia realizada con éxito');
         document.getElementById('info_saldo').textContent = `Saldo: $${sesionActiva.saldo}`;
-        
+        document.getElementById('saldo').textContent = `Saldo: $${sesionActiva.saldo}`;
+        document.getElementById('cuenta_destino').value = '';
+        document.getElementById('monto').value = '';
     }
 }
 
@@ -110,12 +116,19 @@ function pagarFacturas(concepto, monto) {
         alert('Factura pagada con éxito');
         document.getElementById('saldo').textContent = `Saldo: $${sesionActiva.saldo}`;
         document.getElementById('info_saldo').textContent = `Saldo: $${sesionActiva.saldo}`;
+        document.getElementById('concepto').value = '';
+        document.getElementById('monto_factura').value = '';
     }
 }
 
 document.getElementById('btnInicio').addEventListener('click', async () => {
     const usuario = document.getElementById('rut').value;
     const contraseña = document.getElementById('contraseña').value;
+
+    if (!usuario || !contraseña) {
+        document.getElementById('resultado').textContent = 'Debes completar todos los campos';
+        return;
+    }
     await iniciarSesion(usuario, contraseña);
     const resultado = document.getElementById('resultado');
     if (sesionActiva) {
@@ -123,7 +136,6 @@ document.getElementById('btnInicio').addEventListener('click', async () => {
     } else {
         resultado.textContent = 'Usuario o contraseña incorrectos';
     }
-
 });
 
 document.getElementById('btnRegistro').addEventListener('click', async () => {
@@ -136,16 +148,21 @@ document.getElementById('btnRegistro').addEventListener('click', async () => {
         alert('Todos los campos son obligatorios');
         return;
     }
+    const rutExistente = usuarios.find(u => u.rut === rut);
+    if (rutExistente) {
+        alert('Ya existe un usuario con ese RUT');
+        return;
+    }
 
     await registrarUsuario(rut, nombre, numeroCuenta, password);
 });
 
 document.getElementById('btnTransferir').addEventListener('click', () => {
     if (sesionActiva) {
-         const cuentaDestino = Number(document.getElementById('cuenta_destino').value);
+        const cuentaDestino = Number(document.getElementById('cuenta_destino').value);
         const monto = Number(document.getElementById('monto').value);
         transferirFondos(cuentaDestino, monto);
-        
+
     } else {
         alert('Debes iniciar sesión para realizar una transferencia');
     }
@@ -156,10 +173,10 @@ document.getElementById('btnPagar').addEventListener('click', () => {
         const concepto = document.getElementById('concepto').value;
         const monto = Number(document.getElementById('monto_factura').value);
         if (!concepto) {
-        alert('Debes ingresar un concepto');
-        return;
-    }
-        
+            alert('Debes ingresar un concepto');
+            return;
+        }
+
         pagarFacturas(concepto, monto);
     } else {
         alert('Debes iniciar sesión para pagar una factura');
