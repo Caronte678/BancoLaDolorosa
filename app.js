@@ -188,3 +188,11 @@ document.getElementById('btnVolverTransferencia').addEventListener('click', () =
 document.getElementById('btnVolverPago').addEventListener('click', () => {
     mostrarSeccion('bienvenida');
 });
+document.getElementById('mostrarRegistro').addEventListener('click', () => {
+    document.getElementById('inicio_sesion').style.display = 'none';
+    document.getElementById('registro').style.display = 'block';
+});
+document.getElementById('btnVolverLogin').addEventListener('click', () => {
+    document.getElementById('registro').style.display = 'none';
+    document.getElementById('inicio_sesion').style.display = 'block';
+});

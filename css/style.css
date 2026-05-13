@@ -10,7 +10,38 @@ body {
     background-color: #e8f0fe;
     min-height: 100vh;
     padding: 2rem;
+    padding-top: 5rem;
     
+}
+#barraLogin {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #1a3c6e;
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.link-registro {
+    text-align: center;
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+#mostrarRegistro {
+    color: #1a3c6e;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#mostrarRegistro:hover {
+    color: #2a5298;
 }
 .cuenta-header {
     display: flex;
